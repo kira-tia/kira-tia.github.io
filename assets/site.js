@@ -21,7 +21,7 @@
 
   const videoCard = (w) => `
     <div class="card video${w.vertical ? " tall" : ""}">
-      <button class="pic" type="button" data-yt="${esc(w.youtube)}" aria-label="${esc(w.title)} を さいせい">
+      <button class="pic" type="button" data-yt="${esc(w.youtube)}"${w.vertical ? ' data-tall="1"' : ""} aria-label="${esc(w.title)} を さいせい">
         <img src="https://i.ytimg.com/vi/${esc(w.youtube)}/hqdefault.jpg" alt="" loading="lazy">
       </button>
       <h3>${esc(w.title)}${w._new ? '<span class="new">NEW</span>' : ""}</h3>
@@ -94,11 +94,34 @@
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
     f.title = b.getAttribute("aria-label") || "どうが";
+    // ショート（たて長）は 画面いっぱいの まどで 大きく見せる
+    if (b.dataset.tall) { openModal(f, b); return; }
     const box = Object.assign(document.createElement("div"), { className: "pic playing" });
     box.append(f);
     b.replaceWith(box);
     playing = { box, button: b };
   });
+
+  function openModal(f, from) {
+    const m = document.createElement("div");
+    m.className = "modal";
+    m.setAttribute("role", "dialog");
+    m.setAttribute("aria-modal", "true");
+    m.setAttribute("aria-label", f.title);
+    const close = Object.assign(document.createElement("button"), { className: "modal-x", type: "button", textContent: "×" });
+    close.setAttribute("aria-label", "とじる");
+    const frame = Object.assign(document.createElement("div"), { className: "modal-frame" });
+    frame.append(f);
+    m.append(frame, close);
+    const shut = () => { m.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", onKey); from.focus({ preventScroll: true }); };
+    const onKey = (e) => { if (e.key === "Escape") shut(); };
+    close.onclick = shut;
+    m.addEventListener("click", (e) => { if (e.target === m) shut(); });
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    document.body.append(m);
+    close.focus({ preventScroll: true });
+  }
 
   fetch("works.json", { cache: "no-cache" })
     .then((r) => r.json())
