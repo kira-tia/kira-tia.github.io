@@ -89,6 +89,8 @@
     const b = e.target.closest("button[data-yt]");
     if (!b) return;
     if (playing) { playing.box.replaceWith(playing.button); playing = null; }
+    // ショート（たて長）は 画面いっぱいの プレーヤーで ひらく
+    if (b.closest(".tall")) { openShort(b); return; }
     const f = document.createElement("iframe");
     f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0&playsinline=1`;
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
@@ -121,6 +123,52 @@
     document.body.style.overflow = "hidden";
     document.body.append(m);
     close.focus({ preventScroll: true });
+  }
+
+  // ショート用の 大きいプレーヤー
+  function openShort(b) {
+    const list = [...document.querySelectorAll(".tall button[data-yt]")];
+    let i = list.indexOf(b);
+    const dlg = document.createElement("div");
+    dlg.className = "shorts-modal";
+    dlg.setAttribute("role", "dialog");
+    dlg.setAttribute("aria-modal", "true");
+    dlg.innerHTML = `
+      <button class="sm-close" type="button" aria-label="とじる">×</button>
+      <button class="sm-nav sm-prev" type="button" aria-label="まえの どうが">‹</button>
+      <div class="sm-frame"></div>
+      <button class="sm-nav sm-next" type="button" aria-label="つぎの どうが">›</button>
+      <p class="sm-title"></p>`;
+    const frame = dlg.querySelector(".sm-frame");
+    const show = () => {
+      const cur = list[i];
+      frame.innerHTML = "";
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(cur.dataset.yt)}?autoplay=1&rel=0&playsinline=1`;
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.title = cur.getAttribute("aria-label") || "どうが";
+      frame.append(f);
+      dlg.querySelector(".sm-title").textContent = cur.closest(".card").querySelector("h3").firstChild.textContent;
+      dlg.querySelector(".sm-prev").disabled = i === 0;
+      dlg.querySelector(".sm-next").disabled = i === list.length - 1;
+    };
+    const close = () => { dlg.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", onKey); b.focus({ preventScroll: true }); };
+    const onKey = (e) => {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight" && i < list.length - 1) { i++; show(); }
+      if (e.key === "ArrowLeft" && i > 0) { i--; show(); }
+    };
+    dlg.addEventListener("click", (e) => {
+      if (e.target === dlg || e.target.closest(".sm-close")) close();
+      else if (e.target.closest(".sm-prev") && i > 0) { i--; show(); }
+      else if (e.target.closest(".sm-next") && i < list.length - 1) { i++; show(); }
+    });
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    document.body.append(dlg);
+    show();
+    dlg.querySelector(".sm-close").focus({ preventScroll: true });
   }
 
   fetch("works.json", { cache: "no-cache" })
