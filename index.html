@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>きらティア｜えほん・ゲーム・どうが</title>
+<meta name="description" content="フルーツパティシエ きらティアの えほん・ゲーム・どうがを まとめたページです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top band">
+  <a class="logo" href="./">きら<span class="star">★</span>ティア</a>
+  <nav class="nav" id="nav"></nav>
+</header>
+
+<main>
+  <section class="hero band" id="hero" hidden>
+    <div class="hero-text">
+      <p class="kicker">あたらしい おはなし</p>
+      <h1 id="hero-title"></h1>
+      <p class="hero-sub" id="hero-sub"></p>
+      <a class="btn" id="hero-btn" href="#">よんでみる</a>
+    </div>
+    <a class="hero-book" id="hero-book" href="#" aria-label="よむ">
+      <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
+      <img id="hero-img" alt="">
+    </a>
+  </section>
+
+  <section class="band shelf" id="books" hidden>
+    <h2>えほん</h2>
+    <div id="book-groups"></div>
+  </section>
+
+  <section class="band shelf alt" id="games" hidden>
+    <h2>ゲーム</h2>
+    <div class="grid wide" id="game-list"></div>
+  </section>
+
+  <section class="band shelf" id="videos" hidden>
+    <h2>どうが</h2>
+    <div class="grid wide" id="video-list"></div>
+  </section>
+
+  <p class="band loading" id="msg">よみこみちゅう…</p>
+</main>
+
+<footer class="band foot">
+  <p>© きらティア ／ このページの え・おはなしの むだんてんさいは しないでね</p>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
