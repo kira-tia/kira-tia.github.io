@@ -83,17 +83,21 @@
   }
 
   // どうがは押したときだけ YouTube を読み込む（ページを軽くするため）
+  // 別のどうがを押したら、まえのどうがは止めて サムネイルにもどす
+  let playing = null; // { box, button }
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-yt]");
     if (!b) return;
+    if (playing) { playing.box.replaceWith(playing.button); playing = null; }
     const f = document.createElement("iframe");
-    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0`;
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0&playsinline=1`;
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
     f.title = b.getAttribute("aria-label") || "どうが";
-    const box = Object.assign(document.createElement("div"), { className: "pic" });
+    const box = Object.assign(document.createElement("div"), { className: "pic playing" });
     box.append(f);
     b.replaceWith(box);
+    playing = { box, button: b };
   });
 
   fetch("works.json", { cache: "no-cache" })
