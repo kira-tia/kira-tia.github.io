@@ -2,7 +2,7 @@
 """絵本PDFをサイト用のページ画像に変換し、works.json に登録する。
 
 使い方:
-  python3 tools/add_book.py <PDFのパス> <id> "<タイトル>" [--series "シリーズ名"] [--date 2026-12-04] [--desc "ひとこと"]
+  python3 tools/add_book.py <PDFのパス または 画像フォルダ> <id> "<タイトル>" [--series "シリーズ名"] [--date 2026-12-04] [--desc "ひとこと"]
 
 例:
   python3 tools/add_book.py ep3b.pdf ep3b "第3話 後編" --series "フルーツパティシエ きらティア"
@@ -38,11 +38,16 @@ def main():
     out.mkdir(parents=True)
 
     with tempfile.TemporaryDirectory() as tmp:
-        # 横1100pxに収まる解像度で書き出す（A4縦なら約133dpi）
-        run("pdftoppm", "-scale-to-x", str(PAGE_W), "-scale-to-y", "-1", "-png", a.pdf, f"{tmp}/p")
-        pngs = sorted(pathlib.Path(tmp).glob("p-*.png"))
+        src = pathlib.Path(a.pdf)
+        if src.is_dir():
+            # 画像フォルダ：ファイル名の順（01.png, 02.png …）でページにする
+            pngs = sorted(p for p in src.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
+        else:
+            # PDF：横1100pxに収まる解像度で書き出す（A4縦なら約133dpi）
+            run("pdftoppm", "-scale-to-x", str(PAGE_W), "-scale-to-y", "-1", "-png", a.pdf, f"{tmp}/p")
+            pngs = sorted(pathlib.Path(tmp).glob("p-*.png"))
         for i, png in enumerate(pngs, 1):
-            run("convert", str(png), "-strip", "-quality", str(QUALITY), str(out / f"{i:03d}.webp"))
+            run("convert", str(png), "-strip", "-resize", f"{PAGE_W}x>", "-quality", str(QUALITY), str(out / f"{i:03d}.webp"))
         run("convert", str(pngs[0]), "-strip", "-resize", f"{COVER_W}x", "-quality", "82", str(out / "cover.webp"))
         w, h = subprocess.check_output(["identify", "-format", "%w %h", str(out / "001.webp")]).decode().split()
 
