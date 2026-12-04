@@ -20,13 +20,17 @@
     </a>`;
 
   const videoCard = (w) => `
-    <div class="card video">
+    <div class="card video${w.vertical ? " tall" : ""}">
       <button class="pic" type="button" data-yt="${esc(w.youtube)}" aria-label="${esc(w.title)} を さいせい">
         <img src="https://i.ytimg.com/vi/${esc(w.youtube)}/hqdefault.jpg" alt="" loading="lazy">
       </button>
-      <h3>${esc(w.title)}${isNew(w.date) ? '<span class="new">NEW</span>' : ""}</h3>
+      <h3>${esc(w.title)}${w._new ? '<span class="new">NEW</span>' : ""}</h3>
       ${w.desc ? `<p>${esc(w.desc)}</p>` : ""}
     </div>`;
+
+  // どうがの まとまり（この順に表示。ここにない group は最後）
+  const VIDEO_GROUPS = ["よみきかせ", "うた", "ショート"];
+  const GROUP_LABEL = { "よみきかせ": "えほんの よみきかせ", "うた": "オープニング・エンディング", "ショート": "ショートどうが" };
 
   function render(works) {
     const books = works.filter((w) => w.type === "book").sort(byDate);
@@ -56,7 +60,24 @@
       nav.push(["books", "えほん"]);
     }
     if (games.length) { $("game-list").innerHTML = games.map(gameCard).join(""); $("games").hidden = false; nav.push(["games", "ゲーム"]); }
-    if (videos.length) { $("video-list").innerHTML = videos.map(videoCard).join(""); $("videos").hidden = false; nav.push(["videos", "どうが"]); }
+    if (videos.length) {
+      const groups = new Map();
+      for (const v of videos) { const g = v.group || ""; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(v); }
+      const order = [...groups.keys()].sort((a, b) => (VIDEO_GROUPS.indexOf(a) + 1 || 99) - (VIDEO_GROUPS.indexOf(b) + 1 || 99));
+      $("video-list").innerHTML = order.map((g) => {
+        const list = groups.get(g);
+        // order があれば その順（オープニング→エンディング など）。なければ 新しい順
+        if (list.some((v) => v.order)) list.sort((a, b) => (a.order || 99) - (b.order || 99));
+        // NEW は そのまとまりで いちばん新しい1本だけ
+        const newest = [...list].sort(byDate)[0];
+        list.forEach((v) => { v._new = v === newest && isNew(v.date); });
+        const tall = list.every((v) => v.vertical);
+        return `${g ? `<p class="series">${esc(GROUP_LABEL[g] || g)}</p>` : ""}` +
+          (tall ? `<div class="row-scroll" tabindex="0">${list.map(videoCard).join("")}</div>`
+                : `<div class="grid wide">${list.map(videoCard).join("")}</div>`);
+      }).join("");
+      $("videos").hidden = false; nav.push(["videos", "どうが"]);
+    }
     $("nav").innerHTML = nav.map(([id, label]) => `<a href="#${id}">${label}</a>`).join("");
     $("msg").remove();
   }

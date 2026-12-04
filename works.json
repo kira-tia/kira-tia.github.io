@@ -58,5 +58,174 @@
     "desc": "にちじょうのおはなし",
     "pages": 18,
     "ratio": 1.0
+  },
+  {
+    "id": "v-4bt7GZth8PU",
+    "type": "video",
+    "group": "ショート",
+    "title": "お芋掘り、大収穫すぎ！？",
+    "date": "2026-12-01",
+    "desc": "",
+    "youtube": "4bt7GZth8PU",
+    "vertical": true
+  },
+  {
+    "id": "v-5N9U5EWpv90",
+    "type": "video",
+    "group": "ショート",
+    "title": "ポップコーン大噴火！？",
+    "date": "2026-12-02",
+    "desc": "",
+    "youtube": "5N9U5EWpv90",
+    "vertical": true
+  },
+  {
+    "id": "v-5TIVqtu3q_M",
+    "type": "video",
+    "group": "ショート",
+    "title": "軽くパス…のはずが！？",
+    "date": "2026-12-02",
+    "desc": "",
+    "youtube": "5TIVqtu3q_M",
+    "vertical": true
+  },
+  {
+    "id": "v-8Z6K546MGug",
+    "type": "video",
+    "group": "うた",
+    "title": "エンディング「魔法がとけても」",
+    "date": "2026-05-06",
+    "desc": "",
+    "youtube": "8Z6K546MGug",
+    "order": 2
+  },
+  {
+    "id": "v-GBaOt70pQuA",
+    "type": "video",
+    "group": "ショート",
+    "title": "ケーキの仕上げ、大成功！？",
+    "date": "2026-11-29",
+    "desc": "",
+    "youtube": "GBaOt70pQuA",
+    "vertical": true
+  },
+  {
+    "id": "v-IxfT3JZHXJA",
+    "type": "video",
+    "group": "よみきかせ",
+    "title": "第1話「バナナケーキと、消えた味」",
+    "date": "2026-09-05",
+    "desc": "21分",
+    "youtube": "IxfT3JZHXJA"
+  },
+  {
+    "id": "v-Ld53kE4PyMI",
+    "type": "video",
+    "group": "ショート",
+    "title": "卵を割ったら…まさかのひよこ！？",
+    "date": "2026-12-04",
+    "desc": "",
+    "youtube": "Ld53kE4PyMI",
+    "vertical": true
+  },
+  {
+    "id": "v-NOjGhed70q8",
+    "type": "video",
+    "group": "ショート",
+    "title": "駄菓子屋、見学だけ…のはずが！？",
+    "date": "2026-11-29",
+    "desc": "",
+    "youtube": "NOjGhed70q8",
+    "vertical": true
+  },
+  {
+    "id": "v-UdBdur1P-Kc",
+    "type": "video",
+    "group": "ショート",
+    "title": "シャボン玉、大きすぎ！",
+    "date": "2026-11-28",
+    "desc": "",
+    "youtube": "UdBdur1P-Kc",
+    "vertical": true
+  },
+  {
+    "id": "v-ff-bgS1gaWs",
+    "type": "video",
+    "group": "ショート",
+    "title": "雪玉、止まらない！",
+    "date": "2026-11-29",
+    "desc": "",
+    "youtube": "ff-bgS1gaWs",
+    "vertical": true
+  },
+  {
+    "id": "v-jul5fIrIqnU",
+    "type": "video",
+    "group": "うた",
+    "title": "第2話オープニング「にじいろレシピ」",
+    "date": "2026-07-04",
+    "desc": "",
+    "youtube": "jul5fIrIqnU",
+    "order": 3
+  },
+  {
+    "id": "v-n6nx-AFaHPo",
+    "type": "video",
+    "group": "うた",
+    "title": "オープニング「笑顔のスパイス」",
+    "date": "2026-05-06",
+    "desc": "",
+    "youtube": "n6nx-AFaHPo",
+    "order": 1
+  },
+  {
+    "id": "v-v4UpB6ANwqU",
+    "type": "video",
+    "group": "ショート",
+    "title": "3段お弁当、ぜんぶ食べるの！？",
+    "date": "2026-12-02",
+    "desc": "",
+    "youtube": "v4UpB6ANwqU",
+    "vertical": true
+  },
+  {
+    "id": "v-vE6umWxJR0o",
+    "type": "video",
+    "group": "ショート",
+    "title": "福引き、大当たり！",
+    "date": "2026-11-29",
+    "desc": "",
+    "youtube": "vE6umWxJR0o",
+    "vertical": true
+  },
+  {
+    "id": "v-xzNTr8VMTGc",
+    "type": "video",
+    "group": "ショート",
+    "title": "クレーンゲーム、規格外すぎ！？",
+    "date": "2026-12-03",
+    "desc": "",
+    "youtube": "xzNTr8VMTGc",
+    "vertical": true
+  },
+  {
+    "id": "v-yjZeEudtmD8",
+    "type": "video",
+    "group": "ショート",
+    "title": "パンケーキ、飛びすぎ！",
+    "date": "2026-11-29",
+    "desc": "",
+    "youtube": "yjZeEudtmD8",
+    "vertical": true
+  },
+  {
+    "id": "v-z5_PDvECDCY",
+    "type": "video",
+    "group": "うた",
+    "title": "第2話エンディング「ないしょのパティスリー」",
+    "date": "2026-08-22",
+    "desc": "",
+    "youtube": "z5_PDvECDCY",
+    "order": 4
   }
 ]
