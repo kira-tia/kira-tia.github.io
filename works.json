@@ -74,13 +74,24 @@
     "ratio": 1.0
   },
   {
+    "id": "dango",
+    "type": "game",
+    "title": "ノンシュガーの ころころ さんしょくだんご",
+    "date": "2026-12-09",
+    "time": "19:45",
+    "desc": "だんごに のって ころがろう！ ゴミべんとうを よけて、おさらの うえで とまってね。",
+    "path": "games/dango/index.html",
+    "cover": "games/dango/cover.webp"
+  },
+  {
     "id": "nana-walk",
     "type": "game",
     "title": "ちこくしないように メロちゃんへ いそげ",
     "date": "2026-12-09",
     "desc": "はこや いぬを よけながら、メロちゃんの ところまで はしろう！",
     "path": "games/nana-walk/index.html",
-    "cover": "games/nana-walk/cover.webp"
+    "cover": "games/nana-walk/cover.webp",
+    "time": "18:00"
   },
   {
     "id": "v-4bt7GZth8PU",
