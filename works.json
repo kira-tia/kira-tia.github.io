@@ -7,7 +7,11 @@
     "date": "2026-10-11",
     "desc": "",
     "pages": 50,
-    "ratio": 0.7069
+    "ratio": 0.7069,
+    "buy": {
+      "url": "https://marche.n-pri.jp/products/c8c99c80-722b-11f1-9e9",
+      "shop": "しまうまマルシェ"
+    }
   },
   {
     "id": "ep2a",

@@ -34,6 +34,9 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;background
 .nb:disabled{opacity:.35;cursor:default}
 .ctl input{flex:1;accent-color:var(--berry);height:44px}
 .resume{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:2;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--berry);background:var(--card);color:var(--berry);font-family:inherit;font-size:15px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 6px 16px -6px #0005;white-space:nowrap}
+.buyline{margin:6px 0 0}
+.buyline a{color:var(--leaf);font-weight:700;text-underline-offset:4px}
+.buyline small{font-weight:500;color:var(--sub)}
 .err{margin:auto;padding:24px;text-align:center}
 </style>
 </head>
@@ -77,8 +80,10 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;background
       `<div class="slide${s.length > 1 ? " spread" : ""}" style="--n:${spread ? 2 : 1};--r:${book.ratio}">` +
       s.map((p) => `<img class="pg" src="${src(p)}" alt="${p}ページ" loading="${i < 3 ? "eager" : "lazy"}" decoding="async">`).join("") +
       `</div>`).join("") +
-      `<div class="slide end"><h2>おしまい</h2><p>よんでくれて ありがとう！</p><div class="row"><button class="btn ghost" type="button" id="again">さいしょから</button><a class="btn" href="./#books">ほかの えほん</a></div></div>`;
+      `<div class="slide end"><h2>おしまい</h2><p>よんでくれて ありがとう！</p><div class="row"><button class="btn ghost" type="button" id="again">さいしょから</button><a class="btn" href="./#books">ほかの えほん</a></div>` +
+      (book.buy && /^https:\/\//.test(book.buy.url || "") ? `<p class="buyline"><a id="buyLink" target="_blank" rel="noopener">かみの えほんも あります</a></p>` : "") + `</div>`;
     $("again").onclick = () => go(0);
+    if ($("buyLink")) { $("buyLink").href = book.buy.url; $("buyLink").append(Object.assign(document.createElement("small"), { textContent: book.buy.shop ? `（${book.buy.shop}）` : "" })); }
     $("seek").max = slides.length + 1;
     go(slideOf(keepPage), true);
   }
