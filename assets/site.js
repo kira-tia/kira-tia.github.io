@@ -5,10 +5,11 @@
   const isNew = (d) => d && (Date.now() - new Date(d + "T00:00:00")) / 864e5 < NEW_DAYS;
   const byDate = (a, b) => String((b.date || "") + (b.time || "")).localeCompare(String((a.date || "") + (a.time || ""))) || String(b.id).localeCompare(String(a.id), "ja", { numeric: true });
 
-  // かみの えほんを 売っている ときは、カードの下に 買う ボタンを出す
+  // どの えほんにも「よむ」ボタン。かみの えほんを 売っている ときは、その下に 小さく 買う リンク
   const buyLink = (w) => w.buy && /^https:\/\//.test(w.buy.url || "")
-    ? `<a class="buy" href="${esc(w.buy.url)}" target="_blank" rel="noopener">かみの えほんを かう<small>${esc(w.buy.shop || "")}</small></a>` : "";
-  const bookCard = (w) => `<div class="book-item">${bookCardInner(w)}${buyLink(w)}</div>`;
+    ? `<a class="buy" href="${esc(w.buy.url)}" target="_blank" rel="noopener">かみの えほんも あるよ<small>${esc(w.buy.shop || "")}</small></a>` : "";
+  const bookCard = (w) => `<div class="book-item">${bookCardInner(w)}` +
+    `<a class="read-btn" href="book.html?id=${encodeURIComponent(w.id)}" tabindex="-1" aria-hidden="true">よむ</a>${buyLink(w)}</div>`;
   const bookCardInner = (w) => `
     <a class="card" href="book.html?id=${encodeURIComponent(w.id)}">
       <div class="pic" style="aspect-ratio:${Number(w.ratio) || 0.707}"><img src="books/${esc(w.id)}/cover.webp" alt="" loading="lazy"></div>
