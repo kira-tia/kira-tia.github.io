@@ -70,6 +70,15 @@
     "ratio": 1.0
   },
   {
+    "id": "nana-walk",
+    "type": "game",
+    "title": "ちこくしないように メロちゃんへ いそげ",
+    "date": "2026-12-09",
+    "desc": "はこや いぬを よけながら、メロちゃんの ところまで はしろう！",
+    "path": "games/nana-walk/index.html",
+    "cover": "games/nana-walk/cover.webp"
+  },
+  {
     "id": "v-4bt7GZth8PU",
     "type": "video",
     "group": "ショート",
