@@ -2382,5 +2382,16 @@ canvas {
   requestAnimationFrame(frame);
 })();
 </script>
+<!-- サイトへ もどる ボタン（作品サイト用に追加） -->
+<style>
+#kiraBack{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:30;
+  display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px;border-radius:999px;
+  background:rgba(255,255,255,.88);color:#e3335d;border:2px solid #f6c6d5;text-decoration:none;
+  font:700 15px/1 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.18);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#kiraBack:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
+@media (max-width:480px){#kiraBack{top:calc(max(10px,env(safe-area-inset-top)) + 44px)}}
+</style>
+<a id="kiraBack" href="../../#games">← もどる</a>
 </body>
 </html>
