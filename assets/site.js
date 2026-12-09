@@ -3,7 +3,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const NEW_DAYS = 30;
   const isNew = (d) => d && (Date.now() - new Date(d + "T00:00:00")) / 864e5 < NEW_DAYS;
-  const byDate = (a, b) => String(b.date || "").localeCompare(String(a.date || "")) || String(b.id).localeCompare(String(a.id), "ja", { numeric: true });
+  const byDate = (a, b) => String((b.date || "") + (b.time || "")).localeCompare(String((a.date || "") + (a.time || ""))) || String(b.id).localeCompare(String(a.id), "ja", { numeric: true });
 
   const bookCard = (w) => `
     <a class="card" href="book.html?id=${encodeURIComponent(w.id)}">
@@ -27,6 +27,15 @@
       <h3>${esc(w.title)}${w._new ? '<span class="new">NEW</span>' : ""}</h3>
       ${w.desc ? `<p>${esc(w.desc)}</p>` : ""}
     </div>`;
+
+  // ショートは さいしょに SHORTS_FIRST 本だけ見せて、のこりは「もっと みる」で ひらく
+  const SHORTS_FIRST = 6;
+  const shortsGrid = (list) => {
+    const cards = list.map((v, i) => videoCard(v).replace('class="card video tall"', `class="card video tall${i >= SHORTS_FIRST ? " extra" : ""}"`)).join("");
+    const rest = list.length - SHORTS_FIRST;
+    return `<div class="grid shorts">${cards}</div>` +
+      (rest > 0 ? `<button class="more-btn" type="button" aria-expanded="false">もっと みる（あと ${rest}本）</button>` : "");
+  };
 
   // どうがの まとまり（この順に表示。ここにない group は最後）
   const VIDEO_GROUPS = ["よみきかせ", "うた", "ショート"];
@@ -68,13 +77,13 @@
         const list = groups.get(g);
         // order があれば その順（オープニング→エンディング など）。なければ 新しい順
         if (list.some((v) => v.order)) list.sort((a, b) => (a.order || 99) - (b.order || 99));
+        else list.sort(byDate);
         // NEW は そのまとまりで いちばん新しい1本だけ
         const newest = [...list].sort(byDate)[0];
         list.forEach((v) => { v._new = v === newest && isNew(v.date); });
         const tall = list.every((v) => v.vertical);
         return `${g ? `<p class="series">${esc(GROUP_LABEL[g] || g)}</p>` : ""}` +
-          (tall ? `<div class="row-scroll" tabindex="0">${list.map(videoCard).join("")}</div>`
-                : `<div class="grid wide">${list.map(videoCard).join("")}</div>`);
+          (tall ? shortsGrid(list) : `<div class="grid wide">${list.map(videoCard).join("")}</div>`);
       }).join("");
       $("videos").hidden = false; nav.push(["videos", "どうが"]);
     }
@@ -86,6 +95,15 @@
   // 別のどうがを押したら、まえのどうがは止めて サムネイルにもどす
   let playing = null; // { box, button }
   document.addEventListener("click", (e) => {
+    const more = e.target.closest(".more-btn");
+    if (more) {
+      const grid = more.previousElementSibling;
+      const open = grid.classList.toggle("open");
+      more.setAttribute("aria-expanded", String(open));
+      more.textContent = open ? "とじる" : `もっと みる（あと ${grid.querySelectorAll(".extra").length}本）`;
+      if (!open) grid.scrollIntoView({ block: "nearest" });
+      return;
+    }
     const b = e.target.closest("button[data-yt]");
     if (!b) return;
     if (playing) { playing.box.replaceWith(playing.button); playing = null; }

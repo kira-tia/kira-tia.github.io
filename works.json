@@ -74,10 +74,11 @@
     "type": "video",
     "group": "ショート",
     "title": "お芋掘り、大収穫すぎ！？",
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "desc": "",
     "youtube": "4bt7GZth8PU",
-    "vertical": true
+    "vertical": true,
+    "time": "00:33"
   },
   {
     "id": "v-5N9U5EWpv90",
@@ -87,7 +88,8 @@
     "date": "2026-12-02",
     "desc": "",
     "youtube": "5N9U5EWpv90",
-    "vertical": true
+    "vertical": true,
+    "time": "21:08"
   },
   {
     "id": "v-5TIVqtu3q_M",
@@ -97,7 +99,8 @@
     "date": "2026-12-02",
     "desc": "",
     "youtube": "5TIVqtu3q_M",
-    "vertical": true
+    "vertical": true,
+    "time": "21:08"
   },
   {
     "id": "v-8Z6K546MGug",
@@ -117,7 +120,8 @@
     "date": "2026-11-29",
     "desc": "",
     "youtube": "GBaOt70pQuA",
-    "vertical": true
+    "vertical": true,
+    "time": "21:43"
   },
   {
     "id": "v-IxfT3JZHXJA",
@@ -136,27 +140,63 @@
     "date": "2026-12-04",
     "desc": "",
     "youtube": "Ld53kE4PyMI",
-    "vertical": true
+    "vertical": true,
+    "time": "18:00"
+  },
+  {
+    "id": "v-MLdewwYY3QE",
+    "type": "video",
+    "group": "ショート",
+    "title": "おもちが伸びすぎて…まさかの変身！？",
+    "date": "2026-12-07",
+    "desc": "",
+    "youtube": "MLdewwYY3QE",
+    "vertical": true,
+    "time": "18:00"
+  },
+  {
+    "id": "v-MlPqBueqixM",
+    "type": "video",
+    "group": "ショート",
+    "title": "スイカ割り！手応えはあったのに…！？",
+    "date": "2026-12-08",
+    "desc": "",
+    "youtube": "MlPqBueqixM",
+    "vertical": true,
+    "time": "18:00"
   },
   {
     "id": "v-NOjGhed70q8",
     "type": "video",
     "group": "ショート",
     "title": "駄菓子屋、見学だけ…のはずが！？",
-    "date": "2026-11-29",
+    "date": "2026-11-30",
     "desc": "",
     "youtube": "NOjGhed70q8",
-    "vertical": true
+    "vertical": true,
+    "time": "00:28"
   },
   {
     "id": "v-UdBdur1P-Kc",
     "type": "video",
     "group": "ショート",
     "title": "シャボン玉、大きすぎ！",
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "desc": "",
     "youtube": "UdBdur1P-Kc",
-    "vertical": true
+    "vertical": true,
+    "time": "12:12"
+  },
+  {
+    "id": "v-aMVPxBUpOx0",
+    "type": "video",
+    "group": "ショート",
+    "title": "ナナの新作スイーツラーメン！それ完全に…！？",
+    "date": "2026-12-08",
+    "desc": "",
+    "youtube": "aMVPxBUpOx0",
+    "vertical": true,
+    "time": "22:00"
   },
   {
     "id": "v-ff-bgS1gaWs",
@@ -166,7 +206,8 @@
     "date": "2026-11-29",
     "desc": "",
     "youtube": "ff-bgS1gaWs",
-    "vertical": true
+    "vertical": true,
+    "time": "19:48"
   },
   {
     "id": "v-jul5fIrIqnU",
@@ -189,6 +230,17 @@
     "order": 1
   },
   {
+    "id": "v-nZdjsBUOoEA",
+    "type": "video",
+    "group": "ショート",
+    "title": "幼虫ケーキ、食べる！？",
+    "date": "2026-12-05",
+    "desc": "",
+    "youtube": "nZdjsBUOoEA",
+    "vertical": true,
+    "time": "18:00"
+  },
+  {
     "id": "v-v4UpB6ANwqU",
     "type": "video",
     "group": "ショート",
@@ -196,7 +248,8 @@
     "date": "2026-12-02",
     "desc": "",
     "youtube": "v4UpB6ANwqU",
-    "vertical": true
+    "vertical": true,
+    "time": "21:08"
   },
   {
     "id": "v-vE6umWxJR0o",
@@ -206,7 +259,8 @@
     "date": "2026-11-29",
     "desc": "",
     "youtube": "vE6umWxJR0o",
-    "vertical": true
+    "vertical": true,
+    "time": "18:13"
   },
   {
     "id": "v-xzNTr8VMTGc",
@@ -216,7 +270,8 @@
     "date": "2026-12-03",
     "desc": "",
     "youtube": "xzNTr8VMTGc",
-    "vertical": true
+    "vertical": true,
+    "time": "18:38"
   },
   {
     "id": "v-yjZeEudtmD8",
@@ -226,7 +281,8 @@
     "date": "2026-11-29",
     "desc": "",
     "youtube": "yjZeEudtmD8",
-    "vertical": true
+    "vertical": true,
+    "time": "18:18"
   },
   {
     "id": "v-z5_PDvECDCY",
